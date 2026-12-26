@@ -1,0 +1,60 @@
+name: MergedGarage
+options:
+  minimumXcodeGenVersion: "2.38.0"
+  deploymentTarget:
+    iOS: "16.0"
+  createIntermediateGroups: true
+  groupSortPosition: top
+settings:
+  base:
+    SWIFT_VERSION: "5.0"
+    IPHONEOS_DEPLOYMENT_TARGET: "16.0"
+    TARGETED_DEVICE_FAMILY: "1,2"
+targets:
+  MergedGarage:
+    type: application
+    platform: iOS
+    sources:
+      - path: Sources
+    dependencies:
+      - target: GarageWidgets
+        embed: true
+        codeSign: true
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.example.MergedGarage
+        PRODUCT_NAME: MergedGarage
+        CODE_SIGN_ENTITLEMENTS: Config/App.entitlements
+        GENERATE_INFOPLIST_FILE: YES
+      info:
+        properties:
+          CFBundleDisplayName: Merged Garage
+          NSLocalNetworkUsageDescription: "本应用仅在配置的服务需要时访问本地网络。"
+          NSBluetoothAlwaysUsageDescription: "用于发现并连接附近的车辆蓝牙设备。"
+          NSBluetoothPeripheralUsageDescription: "用于车辆蓝牙连接功能。"
+          NSLocationWhenInUseUsageDescription: "用于用户启用 Beacon 近场功能时识别区域状态。"
+          NSLocationAlwaysAndWhenInUseUsageDescription: "仅在用户启用后台 Beacon 区域功能后，用于区域进入/离开事件。"
+          UIBackgroundModes:
+            - bluetooth-central
+            - location
+          NSSupportsLiveActivities: true
+          UIApplicationSceneManifest:
+            UIApplicationSupportsMultipleScenes: false
+  GarageWidgets:
+    type: app-extension
+    platform: iOS
+    sources:
+      - path: Extensions/Widget
+      - path: Sources/Core/GarageActivityAttributes.swift
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.example.MergedGarage.widgets
+        PRODUCT_NAME: GarageWidgets
+        CODE_SIGN_ENTITLEMENTS: Config/Widget.entitlements
+        GENERATE_INFOPLIST_FILE: YES
+        APPLICATION_EXTENSION_API_ONLY: YES
+        SKIP_INSTALL: YES
+      info:
+        properties:
+          NSExtension:
+            NSExtensionPointIdentifier: com.apple.widgetkit-extension

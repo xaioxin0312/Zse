@@ -1,0 +1,300 @@
+{
+  "apk": "E:\\RJAZB\\xwechat_files\\wxid_ukdoc6mqreyk21_5aa3\\temp\\RWTemp\\2026-12\\9e20f478899dc29eb19741386f9343c8\\BYDAutoSignIn-v2.3.0-android-harmony.apk.1",
+  "sha256": "ca3bd2c821a3c357cadf02383e21fee1f606b870f84fce65673ee244eabfedf4",
+  "size": 13238520,
+  "zipEntries": 155,
+  "dexFiles": [
+    "classes.dex",
+    "classes2.dex"
+  ],
+  "manifestBytes": 15292,
+  "manifestHeader": "03000800bc3b000001001c00e81c0000",
+  "manifestParse": "binary Android XML; text dump unavailable on current toolchain",
+  "matches": {
+    "urls": [
+      {
+        "dex": "classes2.dex",
+        "stringIndex": 45152,
+        "value": "https://dilinksuperappserver-cn.byd.auto"
+      }
+    ],
+    "route": [
+      {
+        "dex": "classes2.dex",
+        "stringIndex": 9615,
+        "value": "/app/auth/getAllListByUserId"
+      },
+      {
+        "dex": "classes2.dex",
+        "stringIndex": 9616,
+        "value": "/app/auth/login"
+      },
+      {
+        "dex": "classes2.dex",
+        "stringIndex": 9617,
+        "value": "/club/sea/cRights/integral/user/user"
+      },
+      {
+        "dex": "classes2.dex",
+        "stringIndex": 9618,
+        "value": "/club/sea/commonUc/activity/sign/signIn"
+      },
+      {
+        "dex": "classes2.dex",
+        "stringIndex": 9619,
+        "value": "/control/rc/getStatusNow"
+      },
+      {
+        "dex": "classes2.dex",
+        "stringIndex": 9620,
+        "value": "/control/rc/remoteAwakeRequest"
+      },
+      {
+        "dex": "classes2.dex",
+        "stringIndex": 9621,
+        "value": "/control/rc/remoteControl"
+      },
+      {
+        "dex": "classes2.dex",
+        "stringIndex": 9622,
+        "value": "/control/rc/remoteControlResult"
+      },
+      {
+        "dex": "classes2.dex",
+        "stringIndex": 9623,
+        "value": "/control/smartCharge/homePage"
+      },
+      {
+        "dex": "classes2.dex",
+        "stringIndex": 9624,
+        "value": "/control/vehicleCommon/remotePowerOff"
+      },
+      {
+        "dex": "classes2.dex",
+        "stringIndex": 9630,
+        "value": "/vehicle/vehicleswitch/verifyControlPassword"
+      },
+      {
+        "dex": "classes2.dex",
+        "stringIndex": 9631,
+        "value": "/vehicleInfo/gps/locationRequestService"
+      },
+      {
+        "dex": "classes2.dex",
+        "stringIndex": 9632,
+        "value": "/vehicleInfo/vehicle/getEnergyConsumption"
+      },
+      {
+        "dex": "classes2.dex",
+        "stringIndex": 9633,
+        "value": "/vehicleInfo/vehicle/vehicleRealTimeRequest"
+      },
+      {
+        "dex": "classes2.dex",
+        "stringIndex": 9634,
+        "value": "/vehicleInfo/vehicle/vehicleRealTimeResult"
+      }
+    ],
+    "auth": [
+      {
+        "dex": "classes.dex",
+        "stringIndex": 37897,
+        "value": "Login"
+      },
+      {
+        "dex": "classes.dex",
+        "stringIndex": 61284,
+        "value": "Token"
+      },
+      {
+        "dex": "classes.dex",
+        "stringIndex": 89202,
+        "value": "token"
+      },
+      {
+        "dex": "classes2.dex",
+        "stringIndex": 9616,
+        "value": "/app/auth/login"
+      },
+      {
+        "dex": "classes2.dex",
+        "stringIndex": 10798,
+        "value": "Authorization"
+      },
+      {
+        "dex": "classes2.dex",
+        "stringIndex": 29075,
+        "value": "TOKEN"
+      },
+      {
+        "dex": "classes2.dex",
+        "stringIndex": 34929,
+        "value": "authorization"
+      },
+      {
+        "dex": "classes2.dex",
+        "stringIndex": 39214,
+        "value": "expiresAt"
+      },
+      {
+        "dex": "classes2.dex",
+        "stringIndex": 47924,
+        "value": "login"
+      },
+      {
+        "dex": "classes2.dex",
+        "stringIndex": 57205,
+        "value": "token"
+      }
+    ],
+    "network": [
+      {
+        "dex": "classes.dex",
+        "stringIndex": 12793,
+        "value": "Delete"
+      },
+      {
+        "dex": "classes.dex",
+        "stringIndex": 74812,
+        "value": "delete"
+      },
+      {
+        "dex": "classes.dex",
+        "stringIndex": 76134,
+        "value": "get"
+      },
+      {
+        "dex": "classes.dex",
+        "stringIndex": 86057,
+        "value": "post"
+      },
+      {
+        "dex": "classes.dex",
+        "stringIndex": 86282,
+        "value": "put"
+      },
+      {
+        "dex": "classes2.dex",
+        "stringIndex": 12034,
+        "value": "Content-Type"
+      },
+      {
+        "dex": "classes2.dex",
+        "stringIndex": 12327,
+        "value": "DELETE"
+      },
+      {
+        "dex": "classes2.dex",
+        "stringIndex": 12561,
+        "value": "Delete"
+      },
+      {
+        "dex": "classes2.dex",
+        "stringIndex": 13879,
+        "value": "GET"
+      },
+      {
+        "dex": "classes2.dex",
+        "stringIndex": 25699,
+        "value": "POST"
+      },
+      {
+        "dex": "classes2.dex",
+        "stringIndex": 25777,
+        "value": "PUT"
+      },
+      {
+        "dex": "classes2.dex",
+        "stringIndex": 34681,
+        "value": "application/json"
+      },
+      {
+        "dex": "classes2.dex",
+        "stringIndex": 37058,
+        "value": "content-type"
+      },
+      {
+        "dex": "classes2.dex",
+        "stringIndex": 38122,
+        "value": "delete"
+      },
+      {
+        "dex": "classes2.dex",
+        "stringIndex": 40105,
+        "value": "get"
+      },
+      {
+        "dex": "classes2.dex",
+        "stringIndex": 45152,
+        "value": "https://dilinksuperappserver-cn.byd.auto"
+      },
+      {
+        "dex": "classes2.dex",
+        "stringIndex": 51808,
+        "value": "post"
+      },
+      {
+        "dex": "classes2.dex",
+        "stringIndex": 52123,
+        "value": "put"
+      }
+    ],
+    "vehicle": [
+      {
+        "dex": "classes2.dex",
+        "stringIndex": 34969,
+        "value": "available_integral_sum"
+      },
+      {
+        "dex": "classes2.dex",
+        "stringIndex": 35851,
+        "value": "chargeGunConnectStatus"
+      },
+      {
+        "dex": "classes2.dex",
+        "stringIndex": 47681,
+        "value": "leftFrontDoorLock"
+      },
+      {
+        "dex": "classes2.dex",
+        "stringIndex": 47690,
+        "value": "leftRearDoorLock"
+      },
+      {
+        "dex": "classes2.dex",
+        "stringIndex": 53410,
+        "value": "rightFrontDoorLock"
+      },
+      {
+        "dex": "classes2.dex",
+        "stringIndex": 53419,
+        "value": "rightRearDoorLock"
+      },
+      {
+        "dex": "classes2.dex",
+        "stringIndex": 58103,
+        "value": "vehicleBrand"
+      },
+      {
+        "dex": "classes2.dex",
+        "stringIndex": 58105,
+        "value": "vehicleImageURL"
+      },
+      {
+        "dex": "classes2.dex",
+        "stringIndex": 58106,
+        "value": "vehicleModel"
+      },
+      {
+        "dex": "classes2.dex",
+        "stringIndex": 58107,
+        "value": "vehicleModelName"
+      },
+      {
+        "dex": "classes2.dex",
+        "stringIndex": 58109,
+        "value": "vehiclePlate"
+      }
+    ]
+  }
+}

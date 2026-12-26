@@ -1,0 +1,76 @@
+[
+  {
+    "id": "empty",
+    "vehicleID": "demo-a",
+    "cloud": "unknown",
+    "bluetooth": "disconnected",
+    "mqtt": "unknown",
+    "isCached": false,
+    "snapshot": null
+  },
+  {
+    "id": "online",
+    "vehicleID": "demo-a",
+    "cloud": "online",
+    "bluetooth": "disconnected",
+    "mqtt": "unknown",
+    "isCached": false,
+    "snapshot": {
+      "vehicleID": "demo-a",
+      "capturedAt": "2026-01-10T08:00:00+08:00",
+      "source": "cloud",
+      "batteryPercent": 67,
+      "fuelPercent": 35,
+      "electricRangeKm": 72.5,
+      "fuelRangeKm": 310,
+      "odometerKm": 13001.5,
+      "hevKm": 5500.1,
+      "kWhPer100Km": 8.1,
+      "litersPer100Km": 3.4,
+      "ignitionOn": false,
+      "isLocked": true,
+      "windowsClosed": true,
+      "doorsClosed": true
+    }
+  },
+  {
+    "id": "offline",
+    "vehicleID": "demo-a",
+    "cloud": "offline",
+    "bluetooth": "disconnected",
+    "mqtt": "unknown",
+    "isCached": true,
+    "snapshot": {
+      "vehicleID": "demo-a",
+      "capturedAt": "2026-01-10T08:00:00+08:00",
+      "source": "cloud",
+      "batteryPercent": 67,
+      "fuelPercent": 35,
+      "electricRangeKm": 72.5,
+      "fuelRangeKm": 310,
+      "odometerKm": 13001.5,
+      "hevKm": 5500.1,
+      "kWhPer100Km": 8.1,
+      "litersPer100Km": 3.4,
+      "ignitionOn": false,
+      "isLocked": true,
+      "windowsClosed": true,
+      "doorsClosed": true
+    }
+  },
+  {
+    "id": "switchVehicle",
+    "vehicleID": "demo-b",
+    "cloud": "online",
+    "bluetooth": "disconnected",
+    "mqtt": "unknown",
+    "isCached": false,
+    "snapshot": {
+      "vehicleID": "demo-b",
+      "capturedAt": "2026-01-10T09:00:00+08:00",
+      "source": "cloud",
+      "batteryPercent": 0,
+      "fuelPercent": null
+    }
+  }
+]

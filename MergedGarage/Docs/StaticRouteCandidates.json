@@ -1,0 +1,422 @@
+{
+  "schemaVersion": 1,
+  "kind": "static-candidates-not-runtime-config",
+  "sourceReport": "Docs/static-business-analysis.md",
+  "runtimeEnabled": false,
+  "appA": {
+    "bundleID": "com.byd.autosignin",
+    "baseHostLiteral": "dilinksuperappserver-cn.byd.auto",
+    "baseHostStatus": "candidate-string-only; runtime use unverified",
+    "routes": [
+      {
+        "path": "/app/auth/getAllListByUserId",
+        "candidatePurpose": "account vehicle list",
+        "requestMethod": null,
+        "requestFields": null,
+        "responseSchema": null,
+        "evidenceOffset": "0x11cf80",
+        "androidEvidence": {
+          "dex": "classes2.dex",
+          "stringIndex": 9615
+        }
+      },
+      {
+        "path": "/app/auth/login",
+        "candidatePurpose": "Android APK login path literal",
+        "requestMethod": null,
+        "requestFields": null,
+        "responseSchema": null,
+        "evidenceOffset": null,
+        "androidEvidence": {
+          "dex": "classes2.dex",
+          "stringIndex": 9616
+        },
+        "iosEvidence": "not listed in current iOS A path inventory"
+      },
+      {
+        "path": "/club/sea/cRights/integral/user/user",
+        "candidatePurpose": "points/user information",
+        "requestMethod": null,
+        "requestFields": null,
+        "responseSchema": null,
+        "evidenceOffset": "0x11d160",
+        "androidEvidence": {
+          "dex": "classes2.dex",
+          "stringIndex": 9617
+        }
+      },
+      {
+        "path": "/club/sea/commonUc/activity/sign/signIn",
+        "candidatePurpose": "daily check-in",
+        "requestMethod": null,
+        "requestFields": null,
+        "responseSchema": null,
+        "evidenceOffset": "0x11d280",
+        "androidEvidence": {
+          "dex": "classes2.dex",
+          "stringIndex": 9618
+        }
+      },
+      {
+        "path": "/control/rc/getStatusNow",
+        "candidatePurpose": "vehicle status refresh",
+        "requestMethod": null,
+        "requestFields": null,
+        "responseSchema": null,
+        "evidenceOffset": "0x11c280",
+        "androidEvidence": {
+          "dex": "classes2.dex",
+          "stringIndex": 9619
+        }
+      },
+      {
+        "path": "/control/rc/remoteAwakeRequest",
+        "candidatePurpose": "remote wake request",
+        "requestMethod": null,
+        "requestFields": null,
+        "responseSchema": null,
+        "evidenceOffset": "0x11c530",
+        "androidEvidence": {
+          "dex": "classes2.dex",
+          "stringIndex": 9620
+        }
+      },
+      {
+        "path": "/control/rc/remoteControl",
+        "candidatePurpose": "remote control submission",
+        "requestMethod": null,
+        "requestFields": null,
+        "responseSchema": null,
+        "evidenceOffset": "0x11c450",
+        "androidEvidence": {
+          "dex": "classes2.dex",
+          "stringIndex": 9621
+        }
+      },
+      {
+        "path": "/control/rc/remoteControlResult",
+        "candidatePurpose": "remote control result",
+        "requestMethod": null,
+        "requestFields": null,
+        "responseSchema": null,
+        "evidenceOffset": "0x11c470",
+        "androidEvidence": {
+          "dex": "classes2.dex",
+          "stringIndex": 9622
+        }
+      },
+      {
+        "path": "/control/smartCharge/homePage",
+        "candidatePurpose": "smart charge home data",
+        "requestMethod": null,
+        "requestFields": null,
+        "responseSchema": null,
+        "evidenceOffset": "0x11c2a0",
+        "androidEvidence": {
+          "dex": "classes2.dex",
+          "stringIndex": 9623
+        }
+      },
+      {
+        "path": "/control/vehicleCommon/remotePowerOff",
+        "candidatePurpose": "remote power action",
+        "requestMethod": null,
+        "requestFields": null,
+        "responseSchema": null,
+        "evidenceOffset": "0x11c4e0",
+        "androidEvidence": {
+          "dex": "classes2.dex",
+          "stringIndex": 9624
+        }
+      },
+      {
+        "path": "/vehicle/vehicleswitch/verifyControlPassword",
+        "candidatePurpose": "control password verification",
+        "requestMethod": null,
+        "requestFields": null,
+        "responseSchema": null,
+        "evidenceOffset": "0x11c550",
+        "androidEvidence": {
+          "dex": "classes2.dex",
+          "stringIndex": 9630
+        }
+      },
+      {
+        "path": "/vehicleInfo/gps/locationRequestService",
+        "candidatePurpose": "vehicle location request",
+        "requestMethod": null,
+        "requestFields": null,
+        "responseSchema": null,
+        "evidenceOffset": "0x11c6c0",
+        "androidEvidence": {
+          "dex": "classes2.dex",
+          "stringIndex": 9631
+        }
+      },
+      {
+        "path": "/vehicleInfo/vehicle/getEnergyConsumption",
+        "candidatePurpose": "energy consumption query",
+        "requestMethod": null,
+        "requestFields": null,
+        "responseSchema": null,
+        "evidenceOffset": "0x11c740",
+        "androidEvidence": {
+          "dex": "classes2.dex",
+          "stringIndex": 9632
+        }
+      },
+      {
+        "path": "/vehicleInfo/vehicle/vehicleRealTimeRequest",
+        "candidatePurpose": "realtime vehicle status request",
+        "requestMethod": null,
+        "requestFields": null,
+        "responseSchema": null,
+        "evidenceOffset": "0x11c220",
+        "androidEvidence": {
+          "dex": "classes2.dex",
+          "stringIndex": 9633
+        }
+      },
+      {
+        "path": "/vehicleInfo/vehicle/vehicleRealTimeResult",
+        "candidatePurpose": "realtime vehicle status result",
+        "requestMethod": null,
+        "requestFields": null,
+        "responseSchema": null,
+        "evidenceOffset": "0x11c250",
+        "androidEvidence": {
+          "dex": "classes2.dex",
+          "stringIndex": 9634
+        }
+      }
+    ],
+    "fieldCandidates": [
+      "vehicleModelName",
+      "vehicleModel",
+      "vehiclePlate",
+      "vehicleImageURL",
+      "vehicleBrand",
+      "leftFrontDoorLock",
+      "rightFrontDoorLock",
+      "leftRearDoorLock",
+      "rightRearDoorLock",
+      "chargeGunConnectStatus",
+      "available_integral_sum"
+    ],
+    "androidEvidence": {
+      "apkSHA256": "ca3bd2c821a3c357cadf02383e21fee1f606b870f84fce65673ee244eabfedf4",
+      "dexFiles": [
+        "classes.dex",
+        "classes2.dex"
+      ],
+      "baseHostLiteral": {
+        "dex": "classes2.dex",
+        "stringIndex": 45152,
+        "value": "https://dilinksuperappserver-cn.byd.auto"
+      },
+      "baseHostStatus": "DEX literal only; not verified as active base URL",
+      "authLiterals": [
+        {
+          "dex": "classes.dex",
+          "stringIndex": 37897,
+          "value": "Login"
+        },
+        {
+          "dex": "classes.dex",
+          "stringIndex": 61284,
+          "value": "Token"
+        },
+        {
+          "dex": "classes.dex",
+          "stringIndex": 89202,
+          "value": "token"
+        },
+        {
+          "dex": "classes2.dex",
+          "stringIndex": 9616,
+          "value": "/app/auth/login"
+        },
+        {
+          "dex": "classes2.dex",
+          "stringIndex": 10798,
+          "value": "Authorization"
+        },
+        {
+          "dex": "classes2.dex",
+          "stringIndex": 29075,
+          "value": "TOKEN"
+        },
+        {
+          "dex": "classes2.dex",
+          "stringIndex": 34929,
+          "value": "authorization"
+        },
+        {
+          "dex": "classes2.dex",
+          "stringIndex": 39214,
+          "value": "expiresAt"
+        },
+        {
+          "dex": "classes2.dex",
+          "stringIndex": 47924,
+          "value": "login"
+        },
+        {
+          "dex": "classes2.dex",
+          "stringIndex": 57205,
+          "value": "token"
+        }
+      ],
+      "networkLiterals": [
+        {
+          "dex": "classes.dex",
+          "stringIndex": 12793,
+          "value": "Delete"
+        },
+        {
+          "dex": "classes.dex",
+          "stringIndex": 74812,
+          "value": "delete"
+        },
+        {
+          "dex": "classes.dex",
+          "stringIndex": 76134,
+          "value": "get"
+        },
+        {
+          "dex": "classes.dex",
+          "stringIndex": 86057,
+          "value": "post"
+        },
+        {
+          "dex": "classes.dex",
+          "stringIndex": 86282,
+          "value": "put"
+        },
+        {
+          "dex": "classes2.dex",
+          "stringIndex": 12034,
+          "value": "Content-Type"
+        },
+        {
+          "dex": "classes2.dex",
+          "stringIndex": 12327,
+          "value": "DELETE"
+        },
+        {
+          "dex": "classes2.dex",
+          "stringIndex": 12561,
+          "value": "Delete"
+        },
+        {
+          "dex": "classes2.dex",
+          "stringIndex": 13879,
+          "value": "GET"
+        },
+        {
+          "dex": "classes2.dex",
+          "stringIndex": 25699,
+          "value": "POST"
+        },
+        {
+          "dex": "classes2.dex",
+          "stringIndex": 25777,
+          "value": "PUT"
+        },
+        {
+          "dex": "classes2.dex",
+          "stringIndex": 34681,
+          "value": "application/json"
+        },
+        {
+          "dex": "classes2.dex",
+          "stringIndex": 37058,
+          "value": "content-type"
+        },
+        {
+          "dex": "classes2.dex",
+          "stringIndex": 38122,
+          "value": "delete"
+        },
+        {
+          "dex": "classes2.dex",
+          "stringIndex": 40105,
+          "value": "get"
+        },
+        {
+          "dex": "classes2.dex",
+          "stringIndex": 45152,
+          "value": "https://dilinksuperappserver-cn.byd.auto"
+        },
+        {
+          "dex": "classes2.dex",
+          "stringIndex": 51808,
+          "value": "post"
+        },
+        {
+          "dex": "classes2.dex",
+          "stringIndex": 52123,
+          "value": "put"
+        }
+      ]
+    }
+  },
+  "appB": {
+    "bundleID": "com.devnull.kongche",
+    "fieldCandidates": [
+      "proxAutoTriggersV1",
+      "proxAutoFollowUpV1",
+      "thresholdBm",
+      "proxThresholdScheme",
+      "proxThresholdFarBm",
+      "proxArriveMeters",
+      "proxWalkAwayMeters",
+      "proxRequireDoorsClosed",
+      "proxRequireEngineOff",
+      "proxRequireEngineOffUnlock",
+      "proxLockOnLinkLoss",
+      "proxVerifyAfterBLE",
+      "unlockCooldown",
+      "lockCooldown",
+      "unlockSuppressedUntil",
+      "sawLeaveSinceLock",
+      "localLockTruth",
+      "bleStatusTrustWindow",
+      "regionGateClosed",
+      "regionExitProbeWait",
+      "rssiPollInterval",
+      "emaRSSI",
+      "medianRSSI",
+      "trendSlope",
+      "trendValid"
+    ],
+    "typeCandidates": [
+      "AutoRuleSet",
+      "AutoCondition",
+      "AutoTriggerSet",
+      "AutoFollowUpSet",
+      "RuleContext",
+      "RuleCheck",
+      "RuleFieldMeta",
+      "RuleOp",
+      "RuleKind",
+      "RuleDirection",
+      "ProximityEngine",
+      "RSSIFilter",
+      "BydBleCentral",
+      "BydBleSession",
+      "BeaconRanger",
+      "IBeaconConfigurator",
+      "IBeaconWake"
+    ],
+    "runtimeThresholds": null,
+    "bleServiceUUIDs": null,
+    "characteristicUUIDs": null
+  },
+  "integrationNotes": [
+    "This file is evidence catalog only. Do not pass these route strings into CloudAPIConfiguration.",
+    "No HTTP method, auth header, token flow, request/response DTO, signature, retry policy or call relationship is established.",
+    "No BLE protocol, characteristic write, automatic vehicle action, Beacon identifier or RSSI operational threshold is established.",
+    "Populate these null fields only from reviewed API contracts and device observations."
+  ]
+}
