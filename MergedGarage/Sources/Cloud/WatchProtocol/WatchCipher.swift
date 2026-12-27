@@ -53,6 +53,7 @@ public enum WatchCipher {
 
     private static func crypt(data: Data, key: Data, operation: CCOperation) throws -> Data {
         var output = Data(count: data.count + kCCBlockSizeAES128)
+        let outputCapacity = output.count
         var outputLength = 0
         let status = output.withUnsafeMutableBytes { outputBuffer in
             data.withUnsafeBytes { dataBuffer in
@@ -68,7 +69,7 @@ public enum WatchCipher {
                             dataBuffer.baseAddress,
                             data.count,
                             outputBuffer.baseAddress,
-                            output.count,
+                            outputCapacity,
                             &outputLength
                         )
                     }
