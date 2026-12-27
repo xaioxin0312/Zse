@@ -45,7 +45,7 @@ public final class WatchLoginCoordinator {
         // Android treats server-time failure as non-fatal and continues with local time.
         _ = try? await client.serverTime()
         let response = try await client.createQrCode()
-        guard let uuid = response["uuid"].stringValue, !uuid.isEmpty else {
+        guard let uuid = response["uuid"]?.stringValue, !uuid.isEmpty else {
             throw WatchLoginError.missingQRCodeUUID
         }
         guard let url = URL(string: "watchQRCode://yangwang=SEC_PRE\(uuid)") else {
@@ -60,7 +60,7 @@ public final class WatchLoginCoordinator {
         if let channel = session.appChannel, !channel.isEmpty {
             return .authorized
         }
-        return .waiting(codeStatus: response["codeStatus"].stringValue)
+        return .waiting(codeStatus: response["codeStatus"]?.stringValue)
     }
 
     public func finishPairing(uuid: String) async throws -> WatchSession {

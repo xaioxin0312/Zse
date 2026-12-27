@@ -50,15 +50,15 @@ public final class WatchApiClient {
         let body = try bodyParams(fields: ["uuid": uuid], encryptionKey: session.watchImei, signKey: session.watchImei, includeSessionFields: false, includeChannel: false)
         let raw = try await post(path: Self.endpoints["qrCodeStatus"]!.path, body: body)
         let result = try business(raw, encryptionKey: session.watchImei)
-        if let channel = result["appChannel"].stringValue, !channel.isEmpty { session.appChannel = channel }
+        if let channel = result["appChannel"]?.stringValue, !channel.isEmpty { session.appChannel = channel }
         return result
     }
 
     public func serverTime() async throws -> [String: AnySendable] {
         let raw = try await post(path: Self.endpoints["serverTime"]!.path, body: watchInfoBody(extra: ["objective": "", "identifier": ""]))
         let result = try business(raw, encryptionKey: session.watchImei)
-        if let server = Int64(result["serverTime"].stringValue ?? "0"), server != 0 {
-            let span = Int64(result["timeSpan"].stringValue ?? "0") ?? 0
+        if let server = Int64(result["serverTime"]?.stringValue ?? "0"), server != 0 {
+            let span = Int64(result["timeSpan"]?.stringValue ?? "0") ?? 0
             let offset = server - Int64(Date().timeIntervalSince1970 * 1000)
             if abs(offset) <= span { session.timeBaseMilliseconds = offset }
         }
@@ -192,7 +192,7 @@ public final class WatchApiClient {
         guard var envelope = try? JSONDecoder().decode([String: AnySendable].self, from: data) else {
             throw WatchAPIError.invalidResponse
         }
-        if let code = envelope["code"].stringValue, !code.isEmpty { return envelope }
+        if let code = envelope["code"]?.stringValue, !code.isEmpty { return envelope }
         guard let encrypted = firstString(envelope, keys: ["respondData", "response"]), !encrypted.isEmpty else { return envelope }
         let decoded = try transport.decrypt(cipher: encrypted)
         guard let plainData = decoded.data(using: .utf8),
@@ -203,8 +203,8 @@ public final class WatchApiClient {
 
     private func business(_ data: Data, encryptionKey: String) throws -> [String: AnySendable] {
         let envelope = try unwrapTransport(data)
-        if let code = envelope["code"].stringValue, !code.isEmpty, code != "0" {
-            throw WatchAPIError.apiCode(code, envelope["message"].stringValue)
+        if let code = envelope["code"]?.stringValue, !code.isEmpty, code != "0" {
+            throw WatchAPIError.apiCode(code, envelope["message"]?.stringValue)
         }
         guard let encrypted = firstString(envelope, keys: ["respondData", "response"]), !encrypted.isEmpty else { return [:] }
         let plaintext = try WatchCipher.aes256CBCDecryptHex(cipherHex: encrypted, base64Key: encryptionKey)
@@ -216,23 +216,23 @@ public final class WatchApiClient {
     }
 
     private func firstString(_ object: [String: AnySendable], keys: [String]) -> String? {
-        for key in keys { if let value = object[key].stringValue, !value.isEmpty { return value } }
+        for key in keys { if let value = object[key]?.stringValue, !value.isEmpty { return value } }
         return nil
     }
 
     private func updateSession(from response: [String: AnySendable]) {
-        session.signToken = response["signToken"].stringValue ?? session.signToken
-        session.encryToken = response["encryToken"].stringValue ?? session.encryToken
-        session.appChannel = response["appChannel"].stringValue ?? session.appChannel
-        session.identifier = response["identifier"].stringValue ?? session.identifier
-        session.identifierType = response["identifierType"].stringValue ?? session.identifierType
-        session.objective = response["objective"].stringValue ?? session.objective
-        session.vehicleBrand = response["vehicleBrand"].stringValue ?? session.vehicleBrand
-        session.appVersion = response["appVersion"].stringValue ?? session.appVersion
-        session.softType = response["softType"].stringValue ?? session.softType
-        session.terminalType = response["terminalType"].stringValue ?? session.terminalType
-        session.passWord = response["passWord"].stringValue ?? session.passWord
-        session.support = response["support"].stringValue ?? session.support
+        session.signToken = response["signToken"]?.stringValue ?? session.signToken
+        session.encryToken = response["encryToken"]?.stringValue ?? session.encryToken
+        session.appChannel = response["appChannel"]?.stringValue ?? session.appChannel
+        session.identifier = response["identifier"]?.stringValue ?? session.identifier
+        session.identifierType = response["identifierType"]?.stringValue ?? session.identifierType
+        session.objective = response["objective"]?.stringValue ?? session.objective
+        session.vehicleBrand = response["vehicleBrand"]?.stringValue ?? session.vehicleBrand
+        session.appVersion = response["appVersion"]?.stringValue ?? session.appVersion
+        session.softType = response["softType"]?.stringValue ?? session.softType
+        session.terminalType = response["terminalType"]?.stringValue ?? session.terminalType
+        session.passWord = response["passWord"]?.stringValue ?? session.passWord
+        session.support = response["support"]?.stringValue ?? session.support
     }
 }
 
