@@ -58,3 +58,26 @@ targets:
         properties:
           NSExtension:
             NSExtensionPointIdentifier: com.apple.widgetkit-extension
+  WatchProtocolTests:
+    type: bundle.unit-test
+    platform: iOS
+    sources:
+      - path: Tests/WatchProtocolTests
+    resources:
+      - path: Tests/Fixtures/watch_crypto_vectors.json
+    dependencies:
+      - target: MergedGarage
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.example.MergedGarage.WatchProtocolTests
+        GENERATE_INFOPLIST_FILE: YES
+        IPHONEOS_DEPLOYMENT_TARGET: "16.1"
+schemes:
+  MergedGarage:
+    build:
+      targets:
+        MergedGarage: all
+        GarageWidgets: all
+    test:
+      targets:
+        - WatchProtocolTests

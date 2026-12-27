@@ -16,6 +16,9 @@ public struct WatchEndpoint: Sendable {
 
 public struct WatchSession: Codable, Sendable {
     public var watchImei: String
+    public var watchModel: String
+    public var watchBrand: String
+    public var watchName: String
     public var signToken: String?
     public var encryToken: String?
     public var appChannel: String?
@@ -28,9 +31,13 @@ public struct WatchSession: Codable, Sendable {
     public var terminalType: String?
     public var passWord: String?
     public var support: String?
+    public var timeBaseMilliseconds: Int64?
 
-    public init(watchImei: String, signToken: String? = nil, encryToken: String? = nil) {
+    public init(watchImei: String, watchModel: String = "WATCH", watchBrand: String = "", watchName: String = "WATCH", signToken: String? = nil, encryToken: String? = nil) {
         self.watchImei = watchImei
+        self.watchModel = watchModel
+        self.watchBrand = watchBrand
+        self.watchName = watchName
         self.signToken = signToken
         self.encryToken = encryToken
     }

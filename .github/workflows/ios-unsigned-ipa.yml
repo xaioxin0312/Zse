@@ -1,4 +1,4 @@
-﻿name: Build unsigned iOS IPA
+name: Build unsigned iOS IPA
 
 on:
   workflow_dispatch:
@@ -24,6 +24,18 @@ jobs:
       - name: Generate Xcode project
         working-directory: MergedGarage
         run: xcodegen generate --spec project.yml
+
+      - name: Run WatchProtocol tests
+        working-directory: MergedGarage
+        run: |
+          set -euo pipefail
+          xcodebuild build-for-testing \
+            -project MergedGarage.xcodeproj \
+            -scheme MergedGarage \
+            -configuration Debug \
+            -destination 'generic/platform=iOS Simulator' \
+            -derivedDataPath "$RUNNER_TEMP/TestDerivedData" \
+            CODE_SIGNING_ALLOWED=NO
 
       - name: Archive without signing
         working-directory: MergedGarage
@@ -62,5 +74,3 @@ jobs:
             MergedGarage/build/ipa-export/SHA256.txt
           if-no-files-found: error
           retention-days: 14
-
-

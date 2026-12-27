@@ -5,13 +5,13 @@ public enum WatchCipher {
     public static let zeroIV = Data(repeating: 0, count: kCCBlockSizeAES128)
 
     public static func aes256CBCEncryptHex(plain: String, base64Key: String) throws -> String {
-        let key = try aesKey(from: base64Key)
+        let key = try key32(from: base64Key)
         let encrypted = try crypt(data: Data(plain.utf8), key: key, operation: CCOperation(kCCEncrypt))
         return WatchPy.hexEncodeUpper(encrypted)
     }
 
     public static func aes256CBCDecryptHex(cipherHex: String, base64Key: String) throws -> String {
-        let key = try aesKey(from: base64Key)
+        let key = try key32(from: base64Key)
         let cipher = try WatchPy.hexDecode(cipherHex)
         let decrypted = try crypt(data: cipher, key: key, operation: CCOperation(kCCDecrypt))
         return String(decoding: decrypted, as: UTF8.self)
@@ -45,10 +45,12 @@ public enum WatchCipher {
         return hmacSHA256Hex(message: canonical, key: signKey)
     }
 
-    private static func aesKey(from base64Key: String) throws -> Data {
+    static func key32(from base64Key: String) throws -> Data {
         let decoded = try WatchPy.base64Decode(base64Key)
-        guard decoded.count >= kCCKeySizeAES256 else { throw WatchAPIError.invalidEncryptionKey }
-        return decoded.prefix(kCCKeySizeAES256)
+        if decoded.count >= kCCKeySizeAES256 {
+            return Data(decoded.prefix(kCCKeySizeAES256))
+        }
+        return decoded + Data(repeating: 0, count: kCCKeySizeAES256 - decoded.count)
     }
 
     private static func crypt(data: Data, key: Data, operation: CCOperation) throws -> Data {

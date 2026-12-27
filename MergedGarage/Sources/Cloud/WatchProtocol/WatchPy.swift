@@ -23,6 +23,11 @@ public enum WatchPy {
         return quote(String(describing: value))
     }
 
+    public static func scalarString(_ value: Any?) -> String {
+        guard let value else { return "" }
+        return String(describing: value)
+    }
+
     public static func object(_ pairs: [(String, Any?)]) throws -> String {
         let fields = try pairs.map { key, value in
             "\(quote(key)):\(try self.value(value))"
