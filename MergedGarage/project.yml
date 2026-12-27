@@ -2,13 +2,13 @@ name: MergedGarage
 options:
   minimumXcodeGenVersion: "2.38.0"
   deploymentTarget:
-    iOS: "16.0"
+    iOS: "16.1"
   createIntermediateGroups: true
   groupSortPosition: top
 settings:
   base:
     SWIFT_VERSION: "5.0"
-    IPHONEOS_DEPLOYMENT_TARGET: "16.0"
+    IPHONEOS_DEPLOYMENT_TARGET: "16.1"
     TARGETED_DEVICE_FAMILY: "1,2"
 targets:
   MergedGarage:
