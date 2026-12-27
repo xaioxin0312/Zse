@@ -340,6 +340,19 @@ final class VehicleViewController: UIViewController {
         card.addArrangedSubview(body)
         return card
     }
+
+    private func makePill(text: String, color: UIColor) -> UIView {
+        let label = makeLabel(text, size: 13, weight: .semibold, color: color)
+        let wrapper = UIStackView(arrangedSubviews: [label])
+        wrapper.isLayoutMarginsRelativeArrangement = true
+        wrapper.layoutMargins = UIEdgeInsets(top: 8, left: 12, bottom: 8, right: 12)
+        wrapper.backgroundColor = color.withAlphaComponent(0.10)
+        wrapper.layer.cornerRadius = 16
+        wrapper.layer.cornerCurve = .continuous
+        wrapper.layer.borderWidth = 1
+        wrapper.layer.borderColor = color.withAlphaComponent(0.22).cgColor
+        return wrapper
+    }
 }
 
 final class PlaceholderViewController: UIViewController {

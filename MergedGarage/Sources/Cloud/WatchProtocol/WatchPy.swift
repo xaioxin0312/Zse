@@ -8,12 +8,13 @@ public enum WatchPy {
         if let number = value as? NSNumber { return number.stringValue }
         if let object = value as? [String: Any] {
             let parts = object.map { key, item in
-                "\(quote(key)):\(try value(item))"
+                "\(quote(key)):\(try Self.value(item))"
             }
             return "{" + parts.joined(separator: ", ") + "}"
         }
         if let array = value as? [Any] {
-            return "[" + try array.map { try self.value($0) }.joined(separator: ", ") + "]"
+            let parts = try array.map { try Self.value($0) }
+            return "[" + parts.joined(separator: ", ") + "]"
         }
         if let encodable = value as? AnySendable {
             let data = try JSONEncoder().encode(encodable)
