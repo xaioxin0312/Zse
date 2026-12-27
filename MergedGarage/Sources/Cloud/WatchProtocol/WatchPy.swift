@@ -7,7 +7,7 @@ public enum WatchPy {
         if let bool = value as? Bool { return bool ? "true" : "false" }
         if let number = value as? NSNumber { return number.stringValue }
         if let object = value as? [String: Any] {
-            let parts = object.map { key, item in
+            let parts = try object.map { key, item in
                 "\(quote(key)):\(try Self.value(item))"
             }
             return "{" + parts.joined(separator: ", ") + "}"
